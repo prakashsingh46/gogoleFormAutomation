@@ -1,0 +1,104 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Google Form Autofill</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      margin: 0;
+      min-width: 620px;
+      max-width: 900px;
+      font: 400 14px/1.55 Roboto, Segoe UI, Arial, sans-serif;
+      background: Canvas;
+      color: CanvasText;
+    }
+    .wrap { padding: 18px 22px 40px; }
+    h1 { font-size: 18px; margin: 0 0 4px; }
+    h2 { font-size: 14px; margin: 26px 0 8px; text-transform: uppercase; letter-spacing: .06em; opacity: .65; }
+    .sub { opacity: .7; margin: 0 0 6px; font-size: 13px; }
+    .card { border: 1px solid rgba(128,128,128,.35); border-radius: 8px; padding: 12px 14px; margin-bottom: 10px; }
+    .card h3 { margin: 0 0 2px; font-size: 14px; }
+    .meta { font-size: 12px; opacity: .65; margin-bottom: 8px; }
+    .linkbox {
+      width: 100%; box-sizing: border-box; font-family: ui-monospace, Consolas, monospace;
+      font-size: 11px; height: 62px; resize: vertical;
+      border: 1px solid rgba(128,128,128,.4); border-radius: 5px; padding: 6px 8px;
+      background: transparent; color: inherit;
+    }
+    .row-btns { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; align-items: center; }
+    button {
+      padding: 7px 14px; border: 0; border-radius: 5px; background: #673ab7; color: #fff;
+      font: 600 13px/1 inherit; cursor: pointer;
+    }
+    button:hover { background: #5e35b1; }
+    button.ghost { background: transparent; color: inherit; border: 1px solid rgba(128,128,128,.5); }
+    button.danger { background: transparent; color: #c5221f; border: 1px solid rgba(197,34,31,.5); padding: 4px 9px; font-size: 12px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid rgba(128,128,128,.25); vertical-align: top; }
+    th { font-size: 12px; opacity: .7; font-weight: 600; }
+    td.q { width: 42%; }
+    td .type { font-size: 11px; opacity: .55; }
+    input.val, textarea.val {
+      width: 100%; box-sizing: border-box; padding: 5px 7px; font: inherit; font-size: 13px;
+      border: 1px solid rgba(128,128,128,.4); border-radius: 4px; background: transparent; color: inherit;
+    }
+    .toggles label { display: block; margin: 5px 0; }
+    .status { margin-left: 6px; font-size: 12px; color: #188038; }
+    .warn { font-size: 12px; color: #b06000; margin-top: 6px; }
+    .empty { opacity: .6; font-style: italic; padding: 10px 0; }
+    details { margin-top: 8px; }
+    summary { cursor: pointer; font-size: 13px; opacity: .8; }
+    ol { margin: 8px 0 0; padding-left: 20px; font-size: 13px; }
+    li { margin: 4px 0; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Google Form Autofill</h1>
+  <p class="sub">Desktop: forms fill themselves. Phone: use a one-tap prefilled link below.</p>
+
+  <h2>Files (resume, certificates)</h2>
+  <p class="sub">Stored inside the extension. On a form, each upload question gets an
+    <b>Attach</b> button that pushes the file through Google's picker.</p>
+  <div id="atts"></div>
+  <div class="row-btns">
+    <input type="text" id="attName" class="val" style="max-width:170px" placeholder="Label, e.g. Resume">
+    <input type="file" id="attFile" accept=".pdf,.zip,application/pdf,application/zip">
+    <button id="attAdd">Add file</button>
+    <span class="status" id="attStatus"></span>
+  </div>
+
+  <h2>Phone links</h2>
+  <div id="forms"></div>
+
+  <h2>Saved answers</h2>
+  <p class="sub" id="count"></p>
+  <table id="tbl">
+    <thead><tr><th class="q">Question</th><th>Answer</th><th></th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <div class="row-btns">
+    <button id="save">Save changes</button>
+    <span class="status" id="saved"></span>
+  </div>
+
+  <h2>Settings</h2>
+  <div class="toggles">
+    <label><input type="checkbox" id="autofill"> Fill automatically when a form opens</label>
+    <label><input type="checkbox" id="autoAsk"> Pop up the question panel for new / changed fields</label>
+    <label><input type="checkbox" id="autoAttach"> Upload the mapped file automatically (no Attach click)</label>
+    <label><input type="checkbox" id="showButton"> Show the floating “Fill” button on forms</label>
+  </div>
+
+  <h2>Backup</h2>
+  <div class="row-btns">
+    <button class="ghost" id="export">Export profile (.json)</button>
+    <button class="ghost" id="importBtn">Import profile</button>
+    <input type="file" id="importFile" accept="application/json" hidden>
+    <span class="status" id="ioStatus"></span>
+  </div>
+</div>
+<script src="options.js"></script>
+</body>
+</html>
